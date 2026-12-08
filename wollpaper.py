@@ -18,6 +18,7 @@ leafs =[
     ("golden" , 45),
     ("coral", 358),
     ("mint", 150),
+    ("sage", 120)
 ]
 sky_hue = rng.choice([335, 270, 25, 200 ,45 , 215])
 
@@ -34,13 +35,13 @@ draw = ImageDraw.Draw(image)
 for y in range(HEIGHT):
     t = y / HEIGHT
     draw.line([(0,y), (WIDTH, y)], fill=hsl(sky_hue + 30 * t, 50 ,93 - 18 *t))
-    # (ok ok so this part of da code is used to get the baground with a slight diffrent hue and apparently it gets darker as the t grows , which leads to a gradient ngl its still a bit confusing but i get the gist of it ) 
+    # # (gradient sky: t goes 0 to 1 top to bottom so lightness drops = gets darker at the bottom, ngl still a bit weird but i get it now)   
 sun_x = rng.randrange(WIDTH // 5 , WIDTH *4 //5)
 sun_y = rng.randrange(HEIGHT // 5 , HEIGHT //3)
 r = rng.randrange(int(HEIGHT* 0.06), int(HEIGHT *0.11))
 # (here dis code help pick a random position and size for the sun :O)
 draw.ellipse([sun_x - r, sun_y - r, sun_x + r, sun_y +r], fill=hsl(sky_hue + 15, 90 ,98))
-# (so dis line draws the sun as a circle on the canvas by making the height and width equal (i still did not understand how this works but meh))
+#  (draws da sun as a circle - the 4 nums are left, top, right, bottom of the box and making them all equal = circle :3)   
 def grow_tree( x , y , length , t , blossom_hue):
     # (so this line is a reusable code for drawing one tree it isnt called yet ofc )
     tips =[]
@@ -70,8 +71,7 @@ def grow_tree( x , y , length , t , blossom_hue):
     branch(x, y, math.pi / 2 + rng.uniform(-0.15, 0.15), length, length * 0.12, 8)
     #(this starts the whole tree the math.pi points straight up)
     for tx , ty in tips:
-        for _ in range(4):
-            #(for each tip it draws 4 blossoms)
+        for _ in range(rng.randint(2,6)):
             bx = tx + rng.gauss(0, length * 0.06)
             by = ty + rng.gauss(0, length * 0.06)
             #(moves the blossoms away from the tip and gauss uses a bell curve to make it look more natural)
@@ -94,11 +94,11 @@ for i, t in enumerate(depths):
    print(f"tree {i +1}: {color_name}")
    grow_tree(x, y, size, t, hue)
    #(picks a random color pair remmbers the hue for the blossom and prints color name then draws tree)
-for _ in range(250):
+for _ in range(rng.randint(150,400)):
    px, py = rng.uniform(0, WIDTH), rng.uniform(0, HEIGHT)
    pr = rng.uniform(3, 9) * SCALE
-   draw.ellipse([px - pr, py -pr * 0.6, px +pr, py +pr * 0.6], fill=hsl(rng.choice(petal_hues), 70, 92))
-   #(250 times it draws a oval in one the  tree colors which are the petals that fell off)
+   draw.ellipse([px - pr, py -pr * rng.uniform(0.3 ,0.9), px +pr, py +pr * rng.uniform(0.3, 0.9)], fill=hsl(rng.choice(petal_hues), 70, 92))
+   #(random number of petals, each one an oval in a random tree color)   
 image = image.resize((WIDTH, HEIGHT), Image.LANCZOS)
 image.save(f"wollpaper-{seed}.png")
 print("saved", f"wollpaper-{seed}.png")
